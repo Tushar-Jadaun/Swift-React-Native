@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "AGRU_cOASEZmnMZHgcg6x"
+uri = "file://artifacts/taskflow/assets/images/icon.png"
+type = "image"
+title = "taskflow app icon"
