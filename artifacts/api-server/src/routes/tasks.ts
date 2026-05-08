@@ -57,6 +57,7 @@ router.post("/tasks", requireAuth, async (req, res): Promise<void> => {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
+  const creatorId = req.auth!.userId;
   const [task] = await db
     .insert(tasksTable)
     .values({
@@ -65,7 +66,7 @@ router.post("/tasks", requireAuth, async (req, res): Promise<void> => {
       status: parsed.data.status ?? "todo",
       priority: parsed.data.priority ?? "medium",
       projectId: parsed.data.projectId,
-      assigneeId: parsed.data.assigneeId,
+      assigneeId: parsed.data.assigneeId ?? creatorId,
       dueDate: parsed.data.dueDate,
     })
     .returning();
